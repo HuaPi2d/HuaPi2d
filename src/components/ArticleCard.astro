@@ -1,0 +1,50 @@
+---
+import { displayCategory, postLink, type Post } from '../data/site';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const href = postLink(post.url);
+---
+
+<article class="h-full">
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener"
+    class="group flex h-full flex-col rounded-card border border-line bg-panel/55 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-accent/45 hover:bg-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink sm:p-6"
+    aria-label={`阅读文章《${post.title}》`}
+  >
+    <div class="flex items-center justify-between gap-3">
+      <span
+        class="inline-flex max-w-[70%] items-center truncate rounded-full border border-line px-2.5 py-1 text-[11px] tracking-[0.12em] text-muted"
+      >
+        {displayCategory(post.category) || '笔记'}
+      </span>
+      <time datetime={post.date} class="shrink-0 font-latin text-xs tabular-nums tracking-wide text-muted/80">
+        {post.date}
+      </time>
+    </div>
+    <h3
+      class="mt-4 font-display text-[1.2rem] font-semibold leading-snug tracking-wide text-paper transition duration-300 group-hover:text-accent-soft sm:text-[1.3rem]"
+    >
+      {post.title}
+    </h3>
+    <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted">{post.summary}</p>
+    <span
+      class="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-semibold tracking-[0.14em] text-accent-soft/90"
+    >
+      阅读全文
+      <svg class="transition-transform duration-300 group-hover:translate-x-1" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M3.5 8h9M8.5 4l4 4-4 4"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </span>
+  </a>
+</article>

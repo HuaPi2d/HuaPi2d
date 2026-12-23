@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedArticle from '../components/FeaturedArticle.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import {
+  blogLink,
+  displayCategory,
+  featuredMark,
+  focusAreas,
+  postLink,
+  posts,
+  projects,
+  site,
+  year,
+} from '../data/site';
+
+const { stats } = posts;
+---
+
+<BaseLayout>
+  <section class="site-container pb-12 pt-10 sm:pt-14 lg:pb-16">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+      <div>
+        <p class="eyebrow">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          花皮的个人主页 · {year}
+        </p>
+        <h1
+          class="mt-5 font-display text-[clamp(2.9rem,5.6vw,5rem)] font-semibold leading-[1.08] tracking-[0.02em] text-paper"
+        >
+          花皮
+          <span
+            class="mt-1 block font-latin text-[0.86em] font-medium italic tracking-[0.01em] text-accent-soft"
+          >
+            HuaPi2d
+          </span>
+        </h1>
+        <p class="mt-6 max-w-lg text-[15px] leading-8 text-muted sm:text-base">
+          记录编程开发、网络安全、控制理论与日常学习。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href={blogLink} target="_blank" rel="noopener" class="btn-primary">
+            进入百草园
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M4.5 11.5l7-7M6 4.5h5.5V10"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <a href="#latest" class="btn-ghost">浏览最新文章</a>
+        </div>
+
+        <dl class="mt-10 grid max-w-lg grid-cols-3 gap-5 border-t border-line pt-6">
+          <div>
+            <dt class="text-[11px] tracking-[0.2em] text-muted">文章</dt>
+            <dd class="mt-2 font-latin text-[clamp(1.45rem,4.5vw,1.9rem)] leading-none tabular-nums text-paper">
+              {stats.posts}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] tracking-[0.2em] text-muted">分类</dt>
+            <dd class="mt-2 font-latin text-[clamp(1.45rem,4.5vw,1.9rem)] leading-none tabular-nums text-paper">
+              {stats.categories}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] tracking-[0.2em] text-muted">更新至</dt>
+            <dd
+              class="mt-2 font-latin text-[clamp(1.3rem,4vw,1.9rem)] leading-none tabular-nums text-paper"
+            >
+              {stats.updatedTo}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <FeaturedArticle post={posts.featured} mark={featuredMark} />
+    </div>
+  </section>
+
+  <section id="latest" class="site-container py-10 lg:py-14">
+    <div class="flex flex-col gap-7 border-t border-line pt-10 lg:pt-12">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow">最新文章</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-wide text-paper sm:text-4xl">
+            最近写了什么
+          </h2>
+        </div>
+        <a
+          href={blogLink}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 self-start text-sm text-muted transition hover:text-accent-soft md:self-auto"
+        >
+          查看全部 {stats.posts} 篇文章
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 8h9M8.5 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        {posts.recent.map((post) => <ArticleCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="site-container py-10 lg:py-12">
+    <div class="flex flex-col gap-7 border-t border-line pt-10 lg:pt-12">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow">从这里开始</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-wide text-paper sm:text-4xl">
+            三条阅读路线
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-7 text-muted md:text-right">
+          从三个系列的第一篇开始：网络安全、非线性滤波与矩阵理论。
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          posts.startHere.map((post, index) => (
+            <a
+              href={postLink(post.url)}
+              target="_blank"
+              rel="noopener"
+              class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-panel/55 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-accent/45 hover:bg-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+              aria-label={`开始阅读《${post.title}》`}
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-latin text-[2.4rem] italic leading-none text-accent-soft/75">
+                  0{index + 1}
+                </span>
+                <span class="rounded-full border border-line px-2.5 py-1 text-[11px] tracking-[0.12em] text-muted">
+                  {displayCategory(post.category) || '笔记'}
+                </span>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold leading-snug tracking-wide text-paper transition duration-300 group-hover:text-accent-soft">
+                {post.title}
+              </h3>
+              <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted">{post.summary}</p>
+              <span class="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-semibold tracking-[0.14em] text-accent-soft/90">
+                开始阅读
+                <svg
+                  class="transition-transform duration-300 group-hover:translate-x-1"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 8h9M8.5 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="site-container py-10 lg:py-14">
+    <div class="flex flex-col gap-7 border-t border-line pt-10 lg:pt-12">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow">项目</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-wide text-paper sm:text-4xl">
+            在做的东西
+          </h2>
+        </div>
+        <a
+          href={site.githubUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 self-start text-sm text-muted transition hover:text-accent-soft md:self-auto"
+        >
+          更多项目在 GitHub
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M4.5 11.5l7-7M6 4.5h5.5V10"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-3">
+        {
+          projects.map((project) => (
+            <article class="flex h-full flex-col rounded-panel border border-line bg-panel/55 p-6 transition duration-300 hover:border-accent/40 hover:bg-panel sm:p-7">
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-latin text-[2.6rem] italic leading-none text-accent-soft/70">
+                  {project.index}
+                </span>
+                <span class="rounded-full border border-line px-2.5 py-1 text-[11px] tracking-[0.12em] text-muted">
+                  {project.subtitle}
+                </span>
+              </div>
+              <h3 class="mt-5 font-display text-2xl font-semibold tracking-wide text-paper">
+                {project.title}
+              </h3>
+              <p class="mt-3 text-sm leading-7 text-muted">{project.description}</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span class="rounded-full border border-line px-2.5 py-1 text-xs text-muted">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
+                {project.links.map((link) => (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 font-medium text-accent-soft transition hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+                  >
+                    {link.label}
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M4.5 11.5l7-7M6 4.5h5.5V10"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="site-container py-10 lg:py-14">
+    <div
+      class="relative overflow-hidden rounded-panel border border-line bg-panel/60 p-7 sm:p-10 lg:p-12"
+    >
+      <div
+        class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-[#40787c]/10 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+
+      <div class="relative grid gap-9 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
+        <div>
+          <p class="eyebrow">关于</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-wide text-paper sm:text-4xl">
+            关于花皮
+          </h2>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {
+              focusAreas.map((area) => (
+                <span class="rounded-full border border-line bg-ink/30 px-3 py-1 text-xs tracking-wide text-muted">
+                  {area}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+        <div>
+          <p class="text-[15px] leading-8 text-muted sm:text-base">
+            我是花皮（HuaPi2d），关注编程开发、网络安全、控制理论与 MATLAB 数值仿真，也做一些 Qt/C++ 桌面工具。
+          </p>
+          <p class="mt-4 text-[15px] leading-8 text-muted">
+            平时把学习过程整理成文章发布在「<a
+              href={blogLink}
+              target="_blank"
+              rel="noopener"
+              class="text-paper underline decoration-line underline-offset-4 transition hover:text-accent-soft hover:decoration-accent/60"
+              >花皮的百草园</a
+            >」，并把做过的项目整理在这个页面。最新文章会自动同步更新。
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href={site.githubUrl} target="_blank" rel="noopener" class="btn-ghost">
+              GitHub 主页 ↗
+            </a>
+            <a href={blogLink} target="_blank" rel="noopener" class="btn-ghost">
+              访问百草园 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

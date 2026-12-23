@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import content from '../data/content.json';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '花皮 HuaPi2d｜知识笔记与个人项目',
+  description = '花皮（HuaPi2d）的个人主页：记录编程开发、网络安全、控制理论与日常学习，整理 LearnToLearn、Qt 工具等个人项目。',
+} = Astro.props;
+
+const base = (Astro.site ?? new URL(site.url)).toString().replace(/\/$/, '');
+const canonicalUrl = `${base}${Astro.url.pathname}`;
+const ogImageUrl = `${base}/og-default.png`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${base}/#page`,
+      url: `${base}/`,
+      name: title,
+      inLanguage: 'zh-CN',
+      dateModified: content.syncedAt.slice(0, 10),
+      mainEntity: { '@id': `${base}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${base}/#person`,
+      name: '花皮',
+      alternateName: 'HuaPi2d',
+      url: `${base}/`,
+      description,
+      sameAs: [
+        site.githubUrl,
+        'https://gitee.com/HUAPI2D',
+        content.source,
+        'https://video.huapi2d.xyz/',
+      ],
+      knowsAbout: ['编程开发', '网络安全', '控制理论', 'MATLAB 数值仿真', 'Qt / C++'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${base}/#website`,
+      url: `${base}/`,
+      name: '花皮 HuaPi2d',
+      inLanguage: 'zh-CN',
+      publisher: { '@id': `${base}/#person` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="花皮,HuaPi2d,花皮的百草园,个人主页,编程开发,网络安全,控制理论,MATLAB,LearnToLearn"
+    />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#0d0c0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="花皮 HuaPi2d" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="花皮 HuaPi2d 个人主页分享卡片" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="top" class="flex min-h-screen flex-col">
+    <a href="#main" class="skip-link">跳到主要内容</a>
+    <SiteHeader />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

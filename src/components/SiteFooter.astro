@@ -1,0 +1,21 @@
+---
+import { blogLink, site, year } from '../data/site';
+---
+
+<footer class="mt-20 border-t border-line">
+  <div
+    class="site-container flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p class="flex flex-wrap items-center gap-2.5">
+      <span class="font-display text-base font-semibold tracking-[0.16em] text-paper">花皮</span>
+      <span class="text-line" aria-hidden="true">/</span>
+      <span class="text-xs tracking-wide">知识笔记与个人项目</span>
+    </p>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tracking-wide">
+      <a href={site.githubUrl} class="footer-link" target="_blank" rel="noopener">GitHub</a>
+      <a href={blogLink} class="footer-link" target="_blank" rel="noopener">百草园</a>
+      <a href="#top" class="footer-link">返回顶部</a>
+      <span class="text-muted/70">© {year} 花皮</span>
+    </div>
+  </div>
+</footer>

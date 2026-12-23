@@ -1,0 +1,83 @@
+---
+import { displayCategory, postLink, type FeaturedPost } from '../data/site';
+
+interface Props {
+  post: FeaturedPost;
+  mark: string;
+}
+
+const { post, mark } = Astro.props;
+const href = postLink(post.url);
+---
+
+<div class="relative">
+  <div
+    class="pointer-events-none absolute -inset-3 hidden rounded-[30px] border border-line/70 sm:block"
+    aria-hidden="true"
+  >
+  </div>
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener"
+    class="featured-card group relative flex flex-col overflow-hidden rounded-panel border border-line bg-panel outline-none transition duration-500 hover:-translate-y-0.5 hover:border-accent/50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+    aria-label={`阅读精选文章《${post.title}》`}
+  >
+    <div class="featured-art aspect-[16/9]">
+      <span class="featured-art__orb" aria-hidden="true"></span>
+      <span class="featured-art__ring" aria-hidden="true"></span>
+      <span class="featured-art__mark font-latin font-medium italic text-paper" aria-hidden="true">
+        {mark}
+      </span>
+      <span
+        class="pointer-events-none absolute right-5 top-3 font-latin text-[4.6rem] leading-none text-paper/10 sm:right-7 sm:top-4 sm:text-[5.6rem]"
+        aria-hidden="true"
+      >
+        01
+      </span>
+      <div class="absolute left-5 top-5 flex items-center gap-2 sm:left-6 sm:top-6">
+        <span
+          class="rounded-full bg-accent px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#1b0d08]"
+        >
+          精选文章
+        </span>
+        <span
+          class="rounded-full border border-white/15 bg-black/35 px-3 py-1 text-[11px] tracking-[0.12em] text-paper backdrop-blur-md"
+        >
+          {displayCategory(post.category) || '笔记'}
+        </span>
+      </div>
+    </div>
+
+    <div class="p-5 sm:p-7">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-paper/60">
+        <time datetime={post.date} class="font-latin tabular-nums tracking-wide">
+          {post.date}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span class="tracking-wide">花皮的百草园</span>
+      </div>
+      <div class="mt-2.5 flex items-end justify-between gap-4">
+        <h2
+          class="font-display text-[1.55rem] font-semibold leading-snug tracking-wide text-paper sm:text-[1.75rem]"
+        >
+          {post.title}
+        </h2>
+        <span
+          class="card-arrow mb-1 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-ink"
+          aria-hidden="true"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3.5 8h9M8.5 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </div>
+      <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted sm:text-[15px]">{post.summary}</p>
+    </div>
+  </a>
+</div>

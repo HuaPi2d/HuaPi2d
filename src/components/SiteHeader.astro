@@ -1,0 +1,137 @@
+---
+import VideoGate from './VideoGate.astro';
+import { site } from '../data/site';
+
+const navLinks = [
+  { label: '最新文章', href: '#latest' },
+  { label: '项目', href: '#projects' },
+  { label: '关于', href: '#about' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-xl">
+  <div class="site-container flex h-[72px] items-center justify-between gap-3">
+    <a
+      href="/"
+      class="group flex min-w-0 items-center gap-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+      aria-label="花皮 HuaPi2d 首页"
+    >
+      <span
+        class="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-accent/40 bg-accent/10 text-accent transition duration-300 group-hover:border-accent/70 group-hover:bg-accent/15"
+        aria-hidden="true"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M6.5 5.5v13M17.5 5.5v13M6.5 12h11"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"></path>
+          <circle cx="17.5" cy="5.5" r="2.1" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span class="truncate font-display text-[1.3rem] font-semibold tracking-[0.2em] text-paper">
+        花皮
+      </span>
+      <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+      <span class="hidden font-latin text-[0.95rem] italic tracking-[0.08em] text-accent-soft sm:block">
+        HuaPi2d
+      </span>
+    </a>
+
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <nav aria-label="主导航" class="hidden items-center gap-1 md:flex">
+        {
+          navLinks.map((link) => (
+            <a href={link.href} class="nav-link">
+              {link.label}
+            </a>
+          ))
+        }
+        <a href={site.githubUrl} class="nav-link" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <VideoGate />
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="打开导航菜单"
+      >
+        <svg data-icon="open" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M3 5.5h14M3 10h14M3 14.5h14"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"></path>
+        </svg>
+        <svg
+          data-icon="close"
+          class="hidden"
+          width="17"
+          height="17"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 5l10 10M15 5L5 15"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    class="hidden border-t border-line bg-ink/95 md:hidden"
+    aria-label="移动端导航"
+  >
+    <div class="site-container flex flex-col py-3">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-xl px-3 py-2.5 text-sm tracking-wide text-muted transition hover:bg-paper/[0.06] hover:text-paper"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href={site.githubUrl}
+        target="_blank"
+        rel="noopener"
+        class="rounded-xl px-3 py-2.5 text-sm tracking-wide text-muted transition hover:bg-paper/[0.06] hover:text-paper"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-nav');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    menu.classList.toggle('hidden', !open);
+    toggle.querySelector('[data-icon="open"]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon="close"]')?.classList.toggle('hidden', !open);
+  };
+
+  toggle?.addEventListener('click', () => {
+    setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+</script>

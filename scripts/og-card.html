@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>花皮 HuaPi2d OG card</title>
+    <style>
+      :root {
+        --ink: #0d0c0b;
+        --panel: #161310;
+        --paper: #f2e9d8;
+        --muted: #a39a8c;
+        --accent: #ef6a3f;
+        --accent-soft: #ffb697;
+        --line: rgba(242, 233, 216, 0.13);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background:
+          radial-gradient(640px 440px at 90% 4%, rgba(239, 106, 63, 0.3), transparent 62%),
+          radial-gradient(560px 420px at 0% 100%, rgba(64, 120, 124, 0.2), transparent 60%),
+          var(--ink);
+        color: var(--paper);
+        font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(242, 233, 216, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(242, 233, 216, 0.055) 1px, transparent 1px);
+        background-size: 52px 52px;
+        -webkit-mask-image: radial-gradient(ellipse at 78% 40%, #000 6%, transparent 72%);
+        mask-image: radial-gradient(ellipse at 78% 40%, #000 6%, transparent 72%);
+      }
+      .frame {
+        position: absolute;
+        inset: 24px;
+        border: 1px solid rgba(242, 233, 216, 0.14);
+        border-radius: 28px;
+      }
+      .left {
+        position: absolute;
+        left: 76px;
+        top: 58px;
+        width: 720px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .tile {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid rgba(239, 106, 63, 0.45);
+        border-radius: 12px;
+        background: rgba(239, 106, 63, 0.1);
+        color: var(--accent);
+      }
+      .brand-name {
+        font-family: "Noto Serif SC", "SimSun", serif;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+      }
+      .brand-latin {
+        padding-left: 14px;
+        border-left: 1px solid var(--line);
+        font-family: Georgia, "Palatino Linotype", serif;
+        font-size: 26px;
+        font-style: italic;
+        color: var(--accent-soft);
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 42px;
+        color: var(--accent-soft);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+      }
+      .eyebrow i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      h1 {
+        margin: 14px 0 0;
+        font-family: "Noto Serif SC", "SimSun", serif;
+        font-size: 110px;
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: 0.02em;
+      }
+      h1 .latin {
+        display: block;
+        margin-top: 4px;
+        font-family: Georgia, "Palatino Linotype", serif;
+        font-size: 86px;
+        font-style: italic;
+        font-weight: 500;
+        line-height: 1.08;
+        color: var(--accent-soft);
+        letter-spacing: 0.01em;
+      }
+      .desc {
+        margin-top: 24px;
+        font-size: 22px;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .bottom {
+        position: absolute;
+        left: 78px;
+        bottom: 54px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 19px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      .bottom b {
+        font-family: Georgia, "Palatino Linotype", serif;
+        font-size: 22px;
+        font-weight: 400;
+        color: var(--paper);
+      }
+      .bottom i {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .card {
+        position: absolute;
+        right: 64px;
+        top: 78px;
+        width: 328px;
+        height: 474px;
+        overflow: hidden;
+        border: 1px solid rgba(242, 233, 216, 0.16);
+        border-radius: 26px;
+        background:
+          radial-gradient(110% 90% at 86% 4%, rgba(239, 106, 63, 0.42), transparent 58%),
+          radial-gradient(90% 80% at 8% 100%, rgba(64, 120, 124, 0.24), transparent 62%),
+          linear-gradient(155deg, #241d17 0%, #15120f 54%, #0c0b0a 100%);
+        box-shadow: 0 40px 90px -36px rgba(0, 0, 0, 0.9);
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(242, 233, 216, 0.065) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(242, 233, 216, 0.065) 1px, transparent 1px);
+        background-size: 38px 38px;
+        -webkit-mask-image: radial-gradient(ellipse at 42% 46%, #000 12%, transparent 76%);
+        mask-image: radial-gradient(ellipse at 42% 46%, #000 12%, transparent 76%);
+      }
+      .card .no {
+        position: absolute;
+        right: 20px;
+        top: 10px;
+        font-family: Georgia, serif;
+        font-size: 92px;
+        line-height: 1;
+        color: rgba(242, 233, 216, 0.09);
+      }
+      .card .pill {
+        position: absolute;
+        left: 22px;
+        top: 22px;
+        z-index: 2;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #1b0d08;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+      }
+      .card .ring {
+        position: absolute;
+        right: 24px;
+        top: 108px;
+        width: 178px;
+        height: 178px;
+        border: 1px solid rgba(242, 233, 216, 0.18);
+        border-radius: 50%;
+      }
+      .card .ring::before {
+        content: "";
+        position: absolute;
+        inset: 22px;
+        border: 1px dashed rgba(242, 233, 216, 0.16);
+        border-radius: 50%;
+      }
+      .card .emblem {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -54%);
+        width: 224px;
+        height: 224px;
+      }
+      .card .caption {
+        position: absolute;
+        left: 24px;
+        bottom: 24px;
+        font-family: "Noto Serif SC", "SimSun", serif;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+      }
+      .card .caption span {
+        display: block;
+        margin-top: 3px;
+        font-family: Georgia, serif;
+        font-size: 18px;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        color: var(--accent-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="frame"></div>
+
+    <div class="left">
+      <div class="brand">
+        <span class="tile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6.5 5.5v13M17.5 5.5v13M6.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="17.5" cy="5.5" r="2.1" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">花皮</span>
+        <span class="brand-latin">HuaPi2d</span>
+      </div>
+
+      <div class="eyebrow"><i></i>花皮的个人主页 · 2026</div>
+      <h1>
+        花皮
+        <span class="latin">HuaPi2d</span>
+      </h1>
+      <p class="desc">知识笔记 · 个人项目 · 持续更新</p>
+    </div>
+
+    <div class="bottom">
+      <b>huapi2d.github.io</b>
+      <i></i>
+      <span>编程开发 / 网络安全 / 控制理论 / MATLAB</span>
+    </div>
+
+    <div class="card">
+      <div class="no">01</div>
+      <div class="pill">个人主页</div>
+      <div class="ring"></div>
+      <svg class="emblem" viewBox="0 0 240 240" fill="none">
+        <defs>
+          <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb18d" />
+            <stop offset="0.55" stop-color="#ef6a3f" />
+            <stop offset="1" stop-color="#c84524" />
+          </linearGradient>
+          <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="18" />
+          </filter>
+        </defs>
+        <circle cx="120" cy="120" r="84" fill="#ef6a3f" opacity="0.35" filter="url(#blur)" />
+        <circle cx="120" cy="120" r="86" fill="url(#eg)" />
+        <path d="M82 76v88M158 76v88M82 120h76" stroke="#1b0c07" stroke-width="15" stroke-linecap="round" />
+        <circle cx="158" cy="76" r="12" fill="#f2e9d8" stroke="#0d0c0b" stroke-width="5" />
+      </svg>
+      <div class="caption">
+        花皮
+        <span>HuaPi2d</span>
+      </div>
+    </div>
+  </body>
+</html>
