@@ -1,12 +1,6 @@
 ---
 import VideoGate from './VideoGate.astro';
 import { site } from '../data/site';
-
-const navLinks = [
-  { label: '最新文章', href: '#latest' },
-  { label: '项目', href: '#projects' },
-  { label: '关于', href: '#about' },
-];
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-xl">
@@ -38,100 +32,19 @@ const navLinks = [
       </span>
     </a>
 
-    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-      <nav aria-label="主导航" class="hidden items-center gap-1 md:flex">
-        {
-          navLinks.map((link) => (
-            <a href={link.href} class="nav-link">
-              {link.label}
-            </a>
-          ))
-        }
-        <a href={site.githubUrl} class="nav-link" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-      <VideoGate />
-      <button
-        type="button"
-        id="menu-toggle"
-        class="menu-toggle md:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        aria-label="打开导航菜单"
-      >
-        <svg data-icon="open" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <nav aria-label="主导航" class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <a href={site.githubUrl} class="nav-link gap-1.5" target="_blank" rel="noopener">
+        GitHub
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path
-            d="M3 5.5h14M3 10h14M3 14.5h14"
+            d="M4.5 11.5l7-7M6 4.5h5.5V10"
             stroke="currentColor"
             stroke-width="1.6"
-            stroke-linecap="round"></path>
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
         </svg>
-        <svg
-          data-icon="close"
-          class="hidden"
-          width="17"
-          height="17"
-          viewBox="0 0 20 20"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 5l10 10M15 5L5 15"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"></path>
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <nav
-    id="mobile-nav"
-    class="hidden border-t border-line bg-ink/95 md:hidden"
-    aria-label="移动端导航"
-  >
-    <div class="site-container flex flex-col py-3">
-      {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="rounded-xl px-3 py-2.5 text-sm tracking-wide text-muted transition hover:bg-paper/[0.06] hover:text-paper"
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <a
-        href={site.githubUrl}
-        target="_blank"
-        rel="noopener"
-        class="rounded-xl px-3 py-2.5 text-sm tracking-wide text-muted transition hover:bg-paper/[0.06] hover:text-paper"
-      >
-        GitHub ↗
       </a>
-    </div>
-  </nav>
+      <VideoGate />
+    </nav>
+  </div>
 </header>
-
-<script>
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-nav');
-
-  const setMenuOpen = (open: boolean) => {
-    if (!toggle || !menu) return;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
-    menu.classList.toggle('hidden', !open);
-    toggle.querySelector('[data-icon="open"]')?.classList.toggle('hidden', open);
-    toggle.querySelector('[data-icon="close"]')?.classList.toggle('hidden', !open);
-  };
-
-  toggle?.addEventListener('click', () => {
-    setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false));
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenuOpen(false);
-  });
-</script>

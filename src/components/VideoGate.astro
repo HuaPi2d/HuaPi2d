@@ -10,8 +10,8 @@ import { videoLink } from '../data/site';
   data-video-gate
 >
   <span class="video-entry__dot" aria-hidden="true"></span>
-  <span class="sm:hidden">视频 18+</span>
-  <span class="hidden sm:inline">视频库 · 18+</span>
+  <span class="sm:hidden">视频</span>
+  <span class="hidden sm:inline">私人视频库</span>
   <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
     <path
       d="M4.5 11.5l7-7M6 4.5h5.5V10"
@@ -37,12 +37,12 @@ import { videoLink } from '../data/site';
       即将前往个人视频库
     </h2>
     <p id="video-gate-desc" class="mt-3 text-sm leading-7 text-muted">
-      目标站点包含仅限 18 岁以上访问的内容。继续即表示你已年满 18 岁。
+      里面好像有点不一样，请确保你已满 18 岁
     </p>
     <div class="mt-6 flex flex-wrap justify-end gap-3">
-      <button type="button" class="btn-ghost" data-gate-cancel>取消</button>
+      <button type="button" class="btn-ghost" data-gate-cancel>我要学习</button>
       <a href={videoLink} target="_blank" rel="noopener" class="btn-primary" data-gate-enter>
-        已满 18 岁，进入
+        让我看看
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path
             d="M4.5 11.5l7-7M6 4.5h5.5V10"
