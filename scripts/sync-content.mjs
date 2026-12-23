@@ -10,7 +10,7 @@ const OUT = path.join(root, 'src', 'data', 'content.json');
 const CURATION = JSON.parse(
   await readFile(path.join(root, 'src', 'data', 'curation.json'), 'utf8'),
 );
-const USER_AGENT = 'HuaPi2dHomepageSync/1.0 (+https://huapi2d.github.io/)';
+const USER_AGENT = 'HuaPi2dHomepageSync/1.0 (+https://huapi2d.xyz/)';
 
 const decodeEntities = (value) =>
   value

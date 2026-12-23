@@ -3,7 +3,7 @@ import curation from './curation.json';
 
 export const site = {
   name: '花皮 HuaPi2d',
-  url: 'https://huapi2d.github.io',
+  url: 'https://huapi2d.xyz',
   blogUrl: 'https://blog.huapi2d.xyz/',
   videoUrl: 'https://video.huapi2d.xyz/',
   githubUrl: 'https://github.com/HuaPi2d',

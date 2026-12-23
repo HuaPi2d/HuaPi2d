@@ -1,6 +1,6 @@
-# HuaPi2d.github.io
+# huapi2d.xyz
 
-花皮（HuaPi2d）的个人主页，部署在 GitHub Pages。视觉风格沿用「花の影」的墨黑与余烬橙体系；视频站入口只在导航栏保留一个按钮，点击后经 18+ 提示框跳转。
+花皮（HuaPi2d）的个人主页，仓库位于 `HuaPi2d/HuaPi2d`，部署在 GitHub Pages，访问域名 `https://huapi2d.xyz/`。视觉风格沿用「花の影」的墨黑与余烬橙体系；视频站入口只在导航栏保留一个按钮，点击后经 18+ 提示框跳转。
 
 ## 本地开发
 
@@ -24,10 +24,11 @@ npm run build   # 构建到 dist/
 
 ## 部署
 
-1. 在 GitHub 创建公开仓库 `HuaPi2d/HuaPi2d.github.io`，把本目录推送到 `main` 分支。
-2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-3. 首次推送后 `.github/workflows/deploy.yml` 自动构建并发布；之后每天北京时间 09:17 自动同步博客并重新部署，也可以在 Actions 页面手动触发。
-4. 在 Google Search Console 与 Bing Webmaster Tools 验证 `https://huapi2d.github.io/`，提交 `sitemap.xml`；仓库的 Website 字段填主页地址。
+1. 仓库为 `HuaPi2d/HuaPi2d`，把本目录推送到 `main` 分支。
+2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**；Custom domain 填 `huapi2d.xyz`（`public/CNAME` 保留同值）。
+3. DNS（DNSPod）：根域名 `@` 与 `www` 均 CNAME 到 `huapi2d.github.io`；`blog`、`video` 等子域不受影响。
+4. 推送后 `.github/workflows/deploy.yml` 自动构建并发布；之后每天北京时间 09:17 自动同步博客并重新部署，也可以在 Actions 页面手动触发。
+5. 在 Google Search Console 与 Bing Webmaster Tools 验证 `https://huapi2d.xyz/`，提交 `sitemap.xml`；仓库的 Website 字段填 `https://huapi2d.xyz/`。
 
 ## 其他
 
